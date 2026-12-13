@@ -70,6 +70,11 @@
           {% endfor %}
         </div>
       </div>
+      <section class="research-spotlight reveal" aria-labelledby="notes-home-heading">
+        <div class="research-heading"><div><p class="kicker">Spatial Notes</p><h3 id="notes-home-heading">Look at the world a little differently.</h3></div><p>Curious, accessible stories about maps, satellites and data, grounded in real geospatial work.</p></div>
+        <div class="research-links">{% assign recent_notes = site.notes | sort: 'order' | reverse %}{% for note in recent_notes limit:3 %}<a href="{{ note.url | relative_url }}"><span class="research-label">{{ note.topic | escape }} · {{ note.reading_time }} min read</span><strong>{{ note.title | escape }}</strong><span>{{ note.summary | escape }}</span><em>Read the story →</em></a>{% endfor %}</div>
+        <a class="section-link" href="{{ '/notes/' | relative_url }}">Explore all Spatial Notes →</a>
+      </section>
       <a class="section-link reveal" href="{{ '/portfolio.html' | relative_url }}">{{ site.data.home.contact.portfolio_all_label | escape }} <span aria-hidden="true">→</span></a>
     </section>
     <section class="home-band"><div class="section home-band-inner reveal"><p class="kicker">{{ site.data.home.work.kicker | escape }}</p><h2>{{ site.data.home.work.heading | escape }}</h2><div class="home-band-grid">{% for paragraph in site.data.home.work.paragraphs %}<p>{{ paragraph | escape }}</p>{% endfor %}</div></div></section>

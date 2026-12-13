@@ -1,0 +1,13 @@
+---
+title: Spatial Notes
+summary: Curious explorations of maps, satellite imagery, data and the fascinating things geography helps us understand.
+permalink: /notes/
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{% include notes-meta.html %}<script src="{{ '/notes/notes.js' | relative_url }}" defer></script></head><body>
+{% include notes-header.html %}
+<main id="main"><section class="hero"><div class="wrap"><p class="eyebrow">A geospatial journal</p><h1>Look at the world<br>a little <em>differently.</em></h1><p>Maps, satellites, data and the surprising things they can tell us about everyday life. Explained simply, grounded in real work.</p><p class="by">Written by {{ site.data.site_content.public_name | escape }} · Geospatial analyst</p></div></section>
+<section class="wrap content"><div class="sectionhead"><div><h2>Explore the stories</h2><p>One interesting question at a time.</p></div><span id="count" class="count" aria-live="polite">{{ site.notes.size }} articles</span></div>
+{% assign categories = site.notes | map: 'category' | uniq | sort %}
+<div class="filters" role="group" aria-label="Filter articles"><button type="button" data-filter="All" aria-pressed="true">All stories</button>{% for category in categories %}<button type="button" data-filter="{{ category | escape }}" aria-pressed="false">{{ category | escape }}</button>{% endfor %}<input type="search" id="search" class="search" placeholder="Search stories…" aria-label="Search stories"></div>
+<div class="cards">{% assign stories = site.notes | sort: 'order' | reverse %}{% for note in stories %}<a class="card" href="{{ note.url | relative_url }}" data-category="{{ note.category | escape }}" data-search="{{ note.title | append: ' ' | append: note.summary | append: ' ' | append: note.topic | append: ' ' | append: note.intro | escape }}"><img src="{{ note.cover | relative_url }}" alt="{{ note.cover_alt | escape }}" width="800" height="460" loading="lazy"><div class="copy"><div class="meta">{{ note.topic | escape }} · {{ note.reading_time }} min read</div><h3>{{ note.title | escape }}</h3><p>{{ note.summary | escape }}</p><span class="read">Read the story →</span></div></a>{% endfor %}</div><p id="empty" class="empty" hidden>No stories match your search. Try another topic.</p>
+<div class="bottomnote"><span><strong>Geospatial curiosity, grounded in evidence.</strong><br>Independent research, real-world examples and lessons from the work.</span><a href="{{ '/portfolio.html' | relative_url }}">Explore the project portfolio →</a></div></section></main>{% include notes-footer.html %}</body></html>

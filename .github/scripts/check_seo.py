@@ -23,6 +23,10 @@ assert sitemap.tag == ns + "urlset"
 locs = [node.text for node in sitemap.iter(ns + "loc")]
 expected = {ORIGIN + ("/" if p.name == "index.html" else "/" + p.relative_to(ROOT).as_posix()) for p in PUBLIC}
 expected.add(ORIGIN + "/petroscreen/")
+expected.add(ORIGIN + "/notes/")
+NOTE_PAGES = sorted((ROOT / "notes").glob("*/index.html"))
+assert len(NOTE_PAGES) == len(list(Path("_notes").glob("*.md"))) and len(NOTE_PAGES) >= 3
+expected.update(ORIGIN + "/" + p.parent.relative_to(ROOT).as_posix() + "/" for p in NOTE_PAGES)
 assert len(locs) == len(set(locs)) == len(expected), (locs, expected)
 assert set(locs) == expected, f"Sitemap mismatch: missing {expected-set(locs)}, extra {set(locs)-expected}"
 assert all(u.startswith(ORIGIN+"/") for u in locs)
@@ -102,4 +106,15 @@ for path in PUBLIC:
             assert obj["url"] == ORIGIN + "/about.html"
             assert "https://github.com/bahagogabriel" in obj["sameAs"]
             assert "https://www.linkedin.com/in/bahagogabriel" in obj["sameAs"]
+for path in [ROOT / "notes/index.html"] + NOTE_PAGES:
+    doc = SEOPage()
+    doc.feed(path.read_text())
+    canonical = ORIGIN + "/" + path.parent.relative_to(ROOT).as_posix() + "/"
+    assert [x.get("href") for x in doc.links if x.get("rel") == "canonical"] == [canonical]
+    assert doc.one_meta("property", "og:url") == canonical
+    assert doc.one_meta("property", "og:title")
+    img = doc.one_meta("property", "og:image")
+    assert ROOT.joinpath(urlsplit(img).path.lstrip("/")).is_file()
+    if path in NOTE_PAGES:
+        assert any(x.get("@type") == "Article" for x in all_graph_items(doc))
 print(f"SEO QA PASS: robots, dynamic {len(locs)}-URL sitemap, {len(PUBLIC)} canonicals, social cards, and identity JSON-LD.")

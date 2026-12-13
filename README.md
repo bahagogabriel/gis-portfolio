@@ -89,3 +89,10 @@ Before connecting the custom domain, update `baseurl` in `_config.yml` from `/gi
 - LinkedIn: <https://www.linkedin.com/in/bahagogabriel>
 - Location: Jos, Nigeria
 
+
+
+## Spatial Notes
+
+The journal lives at https://bahagogabriel.com/notes/. It uses the existing Jekyll deployment and the `_notes/` collection. No separate website or domain is needed. In Pages CMS select **Spatial Notes articles** to edit or add a story: fill in the title, order, category, topic, reading time, introduction, sections, cover and sources. Each file has its own permalink, search metadata and RSS entry. Keep filenames stable after publishing. Use higher display-order values for newer articles. Article charts are editable from numeric data; conceptual illustrations must be labelled as such. Use real geographic data for analytical maps.
+
+Optional shareable shortcut: at the domain registrar, configure HTTPS URL forwarding from notes.bahagogabriel.com to https://bahagogabriel.com/notes/. Do not change the apex domain DNS or the repository CNAME. The canonical article URLs stay on the existing domain.

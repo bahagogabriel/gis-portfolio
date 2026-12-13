@@ -77,6 +77,9 @@ content:
               - name: tools
                 label: "Tools"
                 type: string
+              - name: notes
+                label: "Spatial Notes"
+                type: string
               - name: contact
                 label: "Contact"
                 type: string
@@ -1028,6 +1031,131 @@ content:
       - name: attribution
         label: Project attribution
         type: text
+
+  - name: spatial_notes
+    label: Spatial Notes articles
+    type: collection
+    path: _notes
+    format: yaml-frontmatter
+    filename:
+      template: "{primary}.md"
+      field: create
+    view:
+      primary: title
+      fields: [order, topic, category]
+      sort: order
+      order: desc
+    fields:
+      - name: title
+        label: Article title
+        type: string
+        required: true
+      - name: order
+        label: Display order (higher is newer)
+        type: number
+        required: true
+      - name: category
+        label: Category
+        type: string
+        required: true
+      - name: topic
+        label: Topic
+        type: string
+        required: true
+      - name: reading_time
+        label: Reading time (minutes)
+        type: number
+        required: true
+      - name: summary
+        label: Short description
+        type: text
+        required: true
+      - name: cover
+        label: Cover image
+        type: image
+        required: true
+        options:
+          media: project_images
+      - name: cover_alt
+        label: Cover image description
+        type: string
+        required: true
+      - name: cover_caption
+        label: Cover attribution or explanation
+        type: text
+        required: true
+      - name: social_image
+        label: Social preview image (PNG or WebP)
+        type: image
+        options:
+          media: project_images
+      - name: published_on
+        label: Publication date (YYYY-MM-DD)
+        type: string
+        required: true
+      - name: intro
+        label: Opening paragraphs (Markdown)
+        type: text
+        required: true
+      - name: sections
+        label: Article sections
+        type: object
+        list: true
+        fields:
+          - name: heading
+            label: Section heading
+            type: string
+          - name: text
+            label: Section text (Markdown)
+            type: text
+          - name: cards
+            label: Explanation or metric cards
+            type: object
+            list: true
+            fields:
+              - name: value
+                label: Heading or value
+                type: string
+              - name: label
+                label: Explanation
+                type: text
+          - name: chart_title
+            label: Optional chart title
+            type: string
+          - name: chart_note
+            label: Chart context and source
+            type: text
+          - name: chart_max
+            label: Chart axis maximum
+            type: number
+          - name: bars
+            label: Chart bars
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Bar label
+                type: string
+              - name: value
+                label: Numeric value
+                type: number
+          - name: after
+            label: Text after cards or chart (Markdown)
+            type: text
+      - name: takeaway
+        label: Main takeaway
+        type: text
+      - name: sources
+        label: Read more and sources
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Link text
+            type: string
+          - name: url
+            label: Link URL
+            type: string
 
 settings:
   content:
