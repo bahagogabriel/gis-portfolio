@@ -15,7 +15,8 @@
     "resume": "Résumé",
     "portfolio": "Portfolio",
     "contact": "Contact",
-    "tools": "Tools"
+    "tools": "Tools",
+    "notes": "Notes"
   },
   "theme": "green",
   "project_labels": {

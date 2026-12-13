@@ -13,4 +13,8 @@ layout: null
   {% for project in ordered_projects %}
   <url><loc>{{ project.url | absolute_url }}</loc></url>
   {% endfor %}
+  <url><loc>{{ '/notes/' | absolute_url }}</loc></url>
+  {% for note in site.notes %}
+  <url><loc>{{ note.url | absolute_url }}</loc></url>
+  {% endfor %}
 </urlset>

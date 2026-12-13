@@ -1,0 +1,6 @@
+---
+layout: null
+permalink: /notes/feed.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Spatial Notes</title><link>{{ '/notes/' | absolute_url }}</link><description>Geospatial curiosity, grounded in evidence.</description><atom:link href="{{ '/notes/feed.xml' | absolute_url }}" rel="self" type="application/rss+xml"/>{% assign stories = site.notes | sort: 'order' | reverse %}{% for note in stories %}<item><title>{{ note.title | xml_escape }}</title><link>{{ note.url | absolute_url }}</link><guid isPermaLink="true">{{ note.url | absolute_url }}</guid><description>{{ note.summary | xml_escape }}</description><pubDate>{{ note.published_on | date_to_rfc822 }}</pubDate></item>{% endfor %}</channel></rss>

@@ -71,6 +71,27 @@ for page in all_pages:
             resolved/= "index.html"
         assert resolved.is_file(), f"Missing internal target: {page} -> {url}"
         checks+=1
+notes_index=ROOT/"notes/index.html"
+note_pages=sorted((ROOT/"notes").glob("*/index.html"))
+assert notes_index.is_file() and len(note_pages) >= 3
+assert len(note_pages) == len(list(Path("_notes").glob("*.md")))
+for page in [notes_index]+note_pages:
+    raw=page.read_text()
+    assert "{{" not in raw and "{%" not in raw, f"Unrendered notes template: {page}"
+    parser=Page()
+    parser.feed(raw)
+    assert "Samuel Bahago Gabriel" in " ".join(parser.text)
+    for tag,url in parser.links:
+        u=urlparse(url)
+        if u.scheme or url.startswith("//") or not u.path:
+            continue
+        path=unquote(u.path)
+        resolved=(ROOT / path.lstrip("/")) if path.startswith("/") else (page.parent / path)
+        if path.endswith("/"):
+            resolved /= "index.html"
+        assert resolved.is_file(), f"Missing notes target: {page} -> {url}"
+    assert 'href="/notes/"' in raw
+assert (ROOT/"notes/feed.xml").is_file()
 home=(ROOT/"index.html").read_text()
 assert "home-feature-grid" in home and "research-spotlight" in home
 assert "tools-spotlight" in home and "/petroscreen/" in home and "/tools.html" in home

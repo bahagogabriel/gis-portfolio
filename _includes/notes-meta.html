@@ -1,0 +1,13 @@
+{% assign note_canonical = page.url | absolute_url %}
+{% assign social = page.social_image | default: '/assets/samuel-portrait.webp' %}
+{% if social contains '.svg' %}{% assign social = '/assets/samuel-portrait.webp' %}{% endif %}
+<title>{{ page.title | escape }}{% unless page.url == '/notes/' %} | Spatial Notes{% endunless %}</title>
+<meta name="description" content="{{ page.summary | escape }}"><meta name="theme-color" content="#07131d">
+<link rel="canonical" href="{{ note_canonical }}">
+<meta property="og:type" content="{% if page.collection == 'notes' %}article{% else %}website{% endif %}">
+<meta property="og:site_name" content="Spatial Notes"><meta property="og:title" content="{{ page.title | escape }}"><meta property="og:description" content="{{ page.summary | escape }}"><meta property="og:url" content="{{ note_canonical }}"><meta property="og:image" content="{{ social | absolute_url }}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{{ page.title | escape }}"><meta name="twitter:description" content="{{ page.summary | escape }}"><meta name="twitter:image" content="{{ social | absolute_url }}">
+<link rel="alternate" type="application/rss+xml" title="Spatial Notes" href="{{ '/notes/feed.xml' | absolute_url }}">
+<link rel="stylesheet" href="{{ '/notes/notes.css' | relative_url }}">
+{% if page.collection == 'notes' %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":{{ page.title | jsonify }},"description":{{ page.summary | jsonify }},"url":{{ note_canonical | jsonify }},"mainEntityOfPage":{{ note_canonical | jsonify }},"datePublished":{{ page.published_on | jsonify }},"image":{{ social | absolute_url | jsonify }},"author":{"@type":"Person","name":{{ site.data.site_content.public_name | jsonify }},"url":{{ '/about.html' | absolute_url | jsonify }}},"publisher":{"@type":"Person","name":{{ site.data.site_content.public_name | jsonify }}}}</script>
+{% endif %}

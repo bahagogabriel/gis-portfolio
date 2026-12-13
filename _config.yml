@@ -10,12 +10,20 @@ collections:
   projects:
     output: true
     permalink: /projects/:name.html
+  notes:
+    output: true
+    permalink: /notes/:name/
 defaults:
   - scope:
       path: ""
       type: projects
     values:
       layout: project
+  - scope:
+      path: ""
+      type: notes
+    values:
+      layout: note
 exclude:
   - README.md
   - LICENSE
