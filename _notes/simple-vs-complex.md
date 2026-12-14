@@ -9,7 +9,8 @@
   "cover": "/assets/notes-traffic.svg",
   "cover_alt": "Conceptual overhead drawing of roads with different amounts of traffic",
   "cover_caption": "Illustrative traffic example, not observed traffic data or a geographic map.",
-  "social_image": "/assets/notes-traffic.svg",
+  "social_image": "/assets/spatial-notes-models-preview.jpg",
+  "social_image_alt": "Bayelsa benchmark comparison: average precision 0.2417 for the recent count and 0.1900 for logistic machine learning.",
   "published_on": "2026-12-13",
   "intro": "Imagine trying to predict which roads will be congested tomorrow. You could build a sophisticated machine-learning model with dozens of variables, or start with one simple question: which roads have been congested repeatedly in the recent past?\n\nThat second approach might sound almost too simple. But a straightforward benchmark can be surprisingly difficult to beat.",
   "sections": [

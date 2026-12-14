@@ -9,7 +9,8 @@
   "cover": "/assets/notes-erosion.svg",
   "cover_alt": "Conceptual comparison of bare and vegetated slopes receiving rainfall",
   "cover_caption": "Conceptual illustration, not a measured map or observed erosion event.",
-  "social_image": "/assets/land-use.webp",
+  "social_image": "/assets/spatial-notes-erosion-preview.jpg",
+  "social_image_alt": "Same rain, different soil loss. Conceptual comparison of bare and vegetated slopes.",
   "published_on": "2026-12-13",
   "intro": "Imagine two hillsides receiving the same heavy rainfall. On one, water rushes downhill carrying loose soil. On the other, vegetation helps protect the soil and much less sediment is washed away. Same rain, different results.",
   "sections": [
