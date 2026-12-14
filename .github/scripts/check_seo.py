@@ -115,6 +115,24 @@ for path in [ROOT / "notes/index.html"] + NOTE_PAGES:
     assert doc.one_meta("property", "og:title")
     img = doc.one_meta("property", "og:image")
     assert ROOT.joinpath(urlsplit(img).path.lstrip("/")).is_file()
+    assert img.startswith(ORIGIN + "/assets/"), (path, img)
+    assert "samuel-portrait" not in img and "confident-portrait" not in img, (path, img)
+    assert not img.lower().endswith(".svg"), (path, img)
+    assert doc.one_meta("name", "twitter:image") == img
+    assert doc.one_meta("property", "og:image:secure_url") == img
+    assert doc.one_meta("property", "og:image:alt")
+    expected_social = {
+        "/notes/": "spatial-notes-social-preview.jpg",
+        "/notes/flood-hazard-vs-risk/": "spatial-notes-flood-preview.jpg",
+        "/notes/same-rain-different-soil-loss/": "spatial-notes-erosion-preview.jpg",
+        "/notes/simple-vs-complex/": "spatial-notes-models-preview.jpg",
+    }.get(urlsplit(canonical).path)
+    if expected_social:
+        assert img == ORIGIN + "/assets/" + expected_social, (path, img)
+        assert doc.one_meta("property", "og:image:width") == "1200"
+        assert doc.one_meta("property", "og:image:height") == "630"
+        assert doc.one_meta("property", "og:image:type") == "image/jpeg"
+        assert ROOT.joinpath("assets", expected_social).read_bytes().startswith(b"\xff\xd8")
     if path in NOTE_PAGES:
         assert any(x.get("@type") == "Article" for x in all_graph_items(doc))
 print(f"SEO QA PASS: robots, dynamic {len(locs)}-URL sitemap, {len(PUBLIC)} canonicals, social cards, and identity JSON-LD.")

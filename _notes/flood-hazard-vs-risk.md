@@ -9,7 +9,8 @@
   "cover": "/assets/notes-flood.svg",
   "cover_alt": "Conceptual side-by-side drawing of flooded open land and a flooded neighbourhood",
   "cover_caption": "Conceptual illustration, not a geographic map of Lokoja or an observed flood event.",
-  "social_image": "/assets/lokoja-intervention-priority.webp",
+  "social_image": "/assets/spatial-notes-flood-preview.jpg",
+  "social_image_alt": "Same flood, different risk? Conceptual illustrations compare two flooded places.",
   "published_on": "2026-12-13",
   "intro": "Imagine heavy rainfall causes flooding in two locations. In the first, water spreads across an empty field. In the second, the same depth of water reaches homes, blocks a major road and surrounds a hospital.\n\nBoth places are experiencing flooding. But would you say they face the same level of risk? Not necessarily.",
   "sections": [
