@@ -27,7 +27,7 @@
   },
   "profile": {
     "kicker": "Profile",
-    "text": "Geospatial analyst and geoscience professional with seven years of experience applying GIS, remote sensing, spatial modelling, terrain analysis and hydrologic methods to environmental, infrastructure, water-resource and climate-resilience assignments."
+    "text": "Geospatial analyst and geoscience professional with seven years of experience applying GIS, remote sensing, spatial modelling, terrain analysis and hydrologic methods to environmental, infrastructure, water-resource and climate-resilience assignments. Currently pursuing an M.Sc. in Geographic Information System (GIS) at Nasarawa State University, Keffi."
   },
   "experience": {
     "kicker": "Professional experience",
@@ -70,6 +70,11 @@
     "kicker": "Education",
     "items": [
       {
+        "year": "2026–Present",
+        "qualification": "M.Sc. Geographic Information System (GIS) — In Progress",
+        "institution": "Nasarawa State University, Keffi"
+      },
+      {
         "year": "2024",
         "qualification": "Diploma in Project, Quality, Safety, Environment, Risk & Sustainability Management",
         "institution": "QHSES Leadership Academy"
@@ -89,6 +94,10 @@
   "development": {
     "kicker": "Professional development",
     "items": [
+      {
+        "provider": "TS Academy",
+        "details": "Data Science certificate (October 2026); three-month training programme."
+      },
       {
         "provider": "Esri MOOCs",
         "details": "Going Places with Spatial Analysis; GIS for Climate Action"
