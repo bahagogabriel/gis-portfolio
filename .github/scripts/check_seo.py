@@ -126,6 +126,7 @@ for path in [ROOT / "notes/index.html"] + NOTE_PAGES:
         "/notes/flood-hazard-vs-risk/": "spatial-notes-flood-preview.jpg",
         "/notes/same-rain-different-soil-loss/": "spatial-notes-erosion-preview.jpg",
         "/notes/simple-vs-complex/": "spatial-notes-models-preview.jpg",
+        "/notes/gas-flaring-from-space/": "spatial-notes-gas-flaring-preview.jpg",
     }.get(urlsplit(canonical).path)
     if expected_social:
         assert img == ORIGIN + "/assets/" + expected_social, (path, img)
