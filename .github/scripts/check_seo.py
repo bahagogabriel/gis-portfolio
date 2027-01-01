@@ -128,6 +128,7 @@ for path in [ROOT / "notes/index.html"] + NOTE_PAGES:
         "/notes/simple-vs-complex/": "spatial-notes-models-preview.jpg",
         "/notes/gas-flaring-from-space/": "spatial-notes-gas-flaring-preview.jpg",
         "/notes/how-far-should-we-look/": "spatial-notes-buffer-radius-preview.jpg",
+        "/notes/three-nigerian-cities-after-dark/": "spatial-notes-nightlights-preview.jpg",
     }.get(urlsplit(canonical).path)
     if expected_social:
         assert img == ORIGIN + "/assets/" + expected_social, (path, img)
